@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seabed panorama</title>
+<meta name="claude:search" content="A showcase of painted panoramas of the seabed, made automatically from depth surveys in the style of a ski-area trail map. It shows a granite dive site and a coral reef, lets you tap to view each picture full size, and switch between an ordinary camera view and the bent, painted view. Deep sea colours with Baskerville lettering; also called a dive site map, bird's-eye panorama or bathymetry painting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061d26);--ink:light-dark(#0c2630,#e6f2f4);--soft:light-dark(#4a6470,#9fbac2);
+--deep:#06303e;--sea:light-dark(#d9f0f2,#0b3442);--line:light-dark(#cfe3e7,#174a59);
+--accent:light-dark(#d4503a,#ff8a6b);--bar:light-dark(#2a9bae,#3cc3d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,54px)}
+h2{font-size:clamp(28px,4.2vw,42px)}
+h3{font-size:20px;margin-top:8px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#e6f2f4;border-bottom:1px solid #0e4a5c}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:0 max(5vw,10px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:12px 10px;min-height:44px;font-size:15px;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+nav .home{font-family:"Libre Baskerville",Georgia,serif;opacity:1;margin-right:auto;padding-left:0}
+header{background:linear-gradient(#06303e,#0a4a5c);color:#f2f9fa}
+header .wrap{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){header .wrap{grid-template-columns:minmax(0,5fr) minmax(0,2fr);align-items:center}}
+header p{color:#c6e2e7;font-size:18px}
+header .lede{font-size:clamp(18px,2vw,21px);color:#f2f9fa}
+.pic{position:relative;cursor:zoom-in;border-radius:6px;overflow:hidden;box-shadow:0 18px 50px -20px rgba(0,0,0,.55);background:#0a3a48;aspect-ratio:3/2}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .zoom{position:absolute;right:10px;bottom:10px;background:rgba(6,30,38,.82);color:#fff;border:0;border-radius:20px;padding:10px 14px;font:600 14px "Source Sans 3",sans-serif;min-height:44px;cursor:pointer}
+.warn{border-left:3px solid var(--accent);padding:2px 0 2px 12px;font-size:15px}
+header .warn{color:#ffd9cf;border-color:#ff8a6b}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 0;padding:0;list-style:none}
+.facts b{display:block;font:400 30px/1.1 "Libre Baskerville",Georgia,serif;color:#fff}
+.facts span{font-size:14px;color:#a9cdd4}
+.sea{background:var(--sea)}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
+.step{background:var(--bg);border-radius:8px;padding:20px}
+.step i{font:italic 400 34px/1 "Libre Baskerville",Georgia,serif;color:var(--accent);font-style:italic}
+.site-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px}
+.site-head .where{color:var(--soft)}
+.cols{display:grid;gap:clamp(22px,3vw,44px);grid-template-columns:minmax(0,1fr);margin-top:28px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.seg button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cmp{aspect-ratio:2410/1720;background:#eee}
+.note{font-size:15px;color:var(--soft)}
+.bars{margin:6px 0 0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bars .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .t div{height:100%;background:var(--bar);border-radius:7px}
+.bars .best .t div{background:var(--accent)}
+.bars .best{font-weight:600}
+.bars .v{text-align:end;font-variant-numeric:tabular-nums}
+.real{display:grid;gap:2px;margin-top:10px}
+.real div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.real b{font-weight:600}
+.real .inv b{color:var(--accent)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+footer{background:var(--deep);color:#c6e2e7;font-size:15px}
+footer a{color:#fff}
+footer ul{padding-left:18px;margin:8px 0 18px}
+footer li{margin:4px 0;max-width:80ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:24px;background:#ff8a6b;color:#1b0e0a;text-decoration:none;font-weight:600}
+#lb{position:fixed;inset:0;z-index:20;background:#03161d;display:none;flex-direction:column}
+#lb.on{display:flex}
+#lb .bar{display:flex;gap:8px;align-items:center;padding:8px max(10px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));color:#fff}
+#lb .bar span{margin-right:auto;font-size:15px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lb button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid #2b5966;background:#0b3442;color:#fff;cursor:pointer}
+#lb .view{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+#lb img{max-width:none;width:auto;height:auto}
+#lb.fit img{width:100%;height:100%;object-fit:contain}
+#lb.fit .view{overflow:hidden}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a class="home" href="#top">Seabed panorama</a>
+<a href="#how">How it works</a>
+<a href="#lobos">Point Lobos</a>
+<a href="#looe">Looe Key</a>
+<a href="#sources">Sources</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+<div>
+<div class="pic" data-full="img/lobos.jpg" data-cap="Beneath Point Lobos">
+<img src="img/lobos.jpg" alt="Painted bird's-eye panorama of the seabed off Point Lobos, California, with granite pinnacles under turquoise water, forested headland behind, and 26 dive sites labelled in white">
+<button class="zoom" type="button">View full size</button>
+</div>
+</div>
+<div>
+<h1>The seabed, painted like a ski map</h1>
+<p class="lede" style="margin-top:16px">Painted ski-area maps bend the mountain so every run shows in one picture. This project does the same for the sea floor, automatically.</p>
+<p>It takes a depth survey and a list of places that must be visible, works out how to bend the ground, then paints it.</p>
+<ul class="facts">
+<li><b>2</b><span>sites painted</span></li>
+<li><b>63</b><span>dive sites and buoys</span></li>
+<li><b>1 m</b><span>survey detail</span></li>
+</ul>
+<p class="warn" style="margin-top:22px">These are pictures, not charts. Do not navigate or plan a dive with them.</p>
+</div>
+</div></header>
+
+<section class="band sea" id="how"><div class="wrap">
+<h2>Two changes uncover what a camera hides</h2>
+<p style="margin-top:14px">An ordinary camera hides the far side of anything tall. Raising it uncovers the hidden ground, but the sites shrink to specks.</p>
+<div class="steps">
+<div class="step"><i>1</i><h3>The panorama view</h3><p>Looks down steeply at the front and flattens towards the horizon, like a hand-painted trail map.</p></div>
+<div class="step"><i>2</i><h3>The bend</h3><p>Shifts the ground smoothly, sideways and up the page, to uncover what is still hidden and give the sites more room. An optimiser finds it by weighing hidden ground against distortion.</p></div>
+<div class="step"><i>3</i><h3>The painting</h3><p>Colours come from depth, slope and light, then are rebuilt from brush strokes that follow the forms, so every rock stays where the survey puts it.</p></div>
+</div>
+<p class="note" style="margin-top:20px">The same bend settings are used at both sites. The painted look is not shared: rock with kelp and coral with sand each have their own rules.</p>
+</div></section>
+
+<section class="band" id="lobos"><div class="wrap">
+<div class="site-head"><h2>Point Lobos, California</h2><span class="where">Granite pinnacles and 26 dive sites, looking south from above Carmel Canyon</span></div>
+<div class="cols">
+<div>
+<div class="seg" role="group" aria-label="Point Lobos view" data-site="lobos"></div>
+<div class="pic cmp" id="cmp-lobos"><img alt="" loading="lazy"><button class="zoom" type="button">View full size</button></div>
+<p class="note" style="margin-top:10px" id="cap-lobos"></p>
+</div>
+<div>
+<h3>Share of ground visible around each site</h3>
+<p class="note">Measured from the finished drawing, pixel by pixel. Worst site shown.</p>
+<ul class="bars" id="bars-lobos"></ul>
+<h3 style="margin-top:22px">Sites' share of the picture</h3>
+<ul class="bars" id="share-lobos"></ul>
+<p class="note" style="margin-top:14px">Much of the gain comes from the panorama view alone. The bend uncovers the last hidden parts and makes the sites about twice as large.</p>
+<p class="note">The cost is distortion: most sea floor is drawn 0.8 to 1.3 times its normal width and 0.55 to 2.2 times its height. Left and right swap for 3 of 325 pairs of sites, near and far for 8. The ground never folds over itself.</p>
+</div>
+</div>
+<h3 style="margin-top:36px">What is real at Point Lobos</h3>
+<div class="real" id="real-lobos"></div>
+</div></section>
+
+<section class="band sea" id="looe"><div class="wrap">
+<div class="site-head"><h2>Looe Key, Florida</h2><span class="where">A coral reef with 37 mooring buoys, looking inshore from deep water</span></div>
+<div class="pic" data-full="img/looe.jpg" data-cap="Looe Key Reef">
+<img src="img/looe.jpg" alt="Painted panorama of Looe Key coral reef in the Florida Keys, with brown coral ridges and pale sand channels in turquoise water and numbered mooring buoys" loading="lazy">
+<button class="zoom" type="button">View full size</button>
+</div>
+<div class="cols">
+<div>
+<div class="seg" role="group" aria-label="Looe Key view" data-site="looe"></div>
+<div class="pic cmp" id="cmp-looe"><img alt="" loading="lazy"><button class="zoom" type="button">View full size</button></div>
+<p class="note" style="margin-top:10px" id="cap-looe"></p>
+</div>
+<div>
+<h3>Share of ground visible around each site</h3>
+<p class="note">Worst site shown.</p>
+<ul class="bars" id="bars-looe"></ul>
+<h3 style="margin-top:22px">Sites' share of the picture</h3>
+<ul class="bars" id="share-looe"></ul>
+<p class="note" style="margin-top:14px">The reef is low, so little was hidden to begin with. Here the bend mostly makes the sites larger. It swaps near and far for 31 of the 666 pairs of buoys, and left and right for 1.</p>
+</div>
+</div>
+<h3 style="margin-top:36px">What is real at Looe Key</h3>
+<div class="real" id="real-looe"></div>
+</div></section>
+
+<footer class="band" id="sources"><div class="wrap">
+<h2 style="color:#fff">Sources</h2>
+<ul>
+<li>NOAA, 2013 California topobathy merge, dataset 2616 (1 m survey; public).</li>
+<li>NOAA NCEI, 1/9 arc-second topobathy tile n36x75 w122x00, 2023 (public).</li>
+<li>Meta and World Resources Institute, global canopy height map, about 1 m (CC BY 4.0).</li>
+<li>Point Lobos Foundation, printable dive map by Gary Banta, BAUE. Used for names, positions and depths. The map itself is not copied into the picture.</li>
+<li>NOAA National Geodetic Survey, Florida Keys Outer Reef Block 1, 2016, dataset 6365 (1 m laser survey; public).</li>
+<li>Florida Keys National Marine Sanctuary, mooring buoy list, February 2014. Its aerial photos were used for colour and are not included.</li>
+<li>Looe Key National Marine Sanctuary Resource Survey, chapter 6, table 6.2 (1983 ridge measurements).</li>
+</ul>
+<p>The code, the measurements and the reasons behind each design choice are on GitHub. You don't need an account to read them.</p>
+<p><a class="btn" href="https://github.com/mathonsunday/seabed-panorama">See the code on GitHub</a></p>
+<p class="note" style="color:#a9cdd4;margin-top:18px">Pictures, not charts. Not for navigation.</p>
+</div></footer>
+
+<div id="lb" class="" role="dialog" aria-modal="true" aria-label="Full size picture">
+<div class="bar"><span id="lb-cap"></span><button type="button" id="lb-fit">Fit to screen</button><button type="button" id="lb-x">Close</button></div>
+<div class="view" id="lb-view"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+{
+const D={
+lobos:{
+views:[
+{k:"Ordinary camera",img:"img/lobos_ordinary.jpg",cap:"A plain 3D render from an ordinary camera. On average 90.6% of each site is visible, at worst 54%."},
+{k:"Ordinary, painted",img:"img/lobos_ordinary_painted.jpg",cap:"The ordinary camera, painted the same way, so only the bend and the viewpoint differ from the final picture."},
+{k:"Bent and painted",img:"img/lobos_bent.jpg",cap:"The panorama view with the bend. On average 99.8% of each site is visible, at worst 96%."}],
+vis:[["Camera, 1,000 m up",54],["Camera, 2,500 m up",88],["Camera, 4,000 m up",98],["Panorama, no bend",78],["Panorama, bent",96,1]],
+share:[["Camera, 1,000 m up",1.9],["Camera, 2,500 m up",1.1],["Camera, 4,000 m up",0.8],["Panorama, no bend",1.6],["Panorama, bent",3.7,1]],
+real:[
+["Measured","The shape of the seabed and land. 89% of the underwater ground in the detailed area comes from 1 m survey data; the rest is NOAA's smoother model. Sites with a hollow dot have little or no detailed survey."],
+["From the dive map","Site names, positions and depths. Positions were found by matching the map's seabed texture to the survey. Two sites with published GPS positions land 19 m and 8 m from them."],
+["Checked","12 sites have both a stated depth and enough survey to test it. 10 agree within 15 ft. At Wall Street and Marco's Pinnacle the survey is deeper than the map's shallowest figure."],
+["Exaggerated","Heights are doubled under water and drawn 1.15 times on land. Pinnacles are drawn up to 1.4 times taller again."],
+["From satellite","Where the trees are and how tall. Individual trees are placed at random inside that cover."],
+["Matched by eye","Land colours, to photos. Kelp is drawn thinner than in the photos, most of all in Whalers Cove, so it doesn't hide the seabed."],
+["Invented","Each kelp plant, the seabed colours, clouds, surf and the finest cracks in the rock. Kelp is placed on rough rock 4 to 26 m deep.",1]]},
+looe:{
+views:[
+{k:"Ordinary camera",img:"img/looe_ordinary.jpg",cap:"A plain 3D render from an ordinary camera, 1,000 m up. On average 98.0% of each buoy's ground is visible, at worst 87%."},
+{k:"Ordinary, painted",img:"img/looe_ordinary_painted.jpg",cap:"The ordinary camera, painted the same way, so only the bend and the viewpoint differ."},
+{k:"Bent and painted",img:"img/looe_bent.jpg",cap:"The panorama view with the bend. Every buoy's ground is fully visible, and the sites take up four times as much of the picture."}],
+vis:[["Camera, 1,000 m up",87],["Panorama, no bend",98],["Panorama, bent",100,1]],
+share:[["Camera, 1,000 m up",0.3],["Panorama, no bend",0.5],["Panorama, bent",1.2,1]],
+real:[
+["Measured","The shape of the reef, from a 1 m laser survey made in 2016. It stops at about 20 m deep, so the slope in front of the reef is a guess."],
+["Checked","Divers measured the ridges and channels in 1983. Their 11 pairs of depths along one ridge differ from the survey by 0.3 m on average."],
+["From the sanctuary","Buoy positions, from its 2014 list. Buoy 34 is outside the survey and 39 shares a spot with 38, so both are left out."],
+["Exaggerated","Heights are tripled."],
+["Matched by eye","Colours, and where the bare sand is, from aerial photos."],
+["Guessed","The exact seagrass patches, which follow small rises in the seabed. Coral texture is invented.",1]]}
+};
+const bars=(rows,max,unit)=>rows.map(([l,v,b])=>`<li class="${b?'best':''}"><span>${l}</span><span class="t"><div style="width:${v/max*100}%"></div></span><span class="v">${v}${unit}</span></li>`).join('');
+const $=id=>document.getElementById(id);
+for(const s in D){
+  const d=D[s];
+  $('bars-'+s).innerHTML=bars(d.vis,100,'%');
+  $('share-'+s).innerHTML=bars(d.share,4,'%');
+  $('real-'+s).innerHTML=d.real.map(([k,t,i])=>`<div class="${i?'inv':''}"><b>${k}</b><span>${t}</span></div>`).join('');
+  const seg=document.querySelector(`.seg[data-site=${s}]`),box=$('cmp-'+s),img=box.querySelector('img'),cap=$('cap-'+s);
+  seg.innerHTML=d.views.map((v,i)=>`<button type="button" data-i="${i}">${v.k}</button>`).join('');
+  const show=i=>{const v=d.views[i];img.src=v.img;img.alt=v.k+' view of '+(s=='lobos'?'Point Lobos':'Looe Key');cap.textContent=v.cap;box.dataset.full=v.img;box.dataset.cap=v.k;seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+  show(0);
+}
+const lb=$('lb'),li=$('lb-img'),lv=$('lb-view'),fit=$('lb-fit');
+let last=null;
+const open=p=>{last=document.activeElement;li.src=p.dataset.full;li.alt=p.querySelector('img').alt;$('lb-cap').textContent=p.dataset.cap||'';lb.classList.add('on');lb.classList.remove('fit');fit.textContent='Fit to screen';document.body.style.overflow='hidden';
+  const c=()=>{lv.scrollLeft=(lv.scrollWidth-lv.clientWidth)/2;lv.scrollTop=(lv.scrollHeight-lv.clientHeight)/2};li.complete?c():li.onload=c;$('lb-x').focus()};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow='';last?.focus()};
+document.addEventListener('click',e=>{const p=e.target.closest('.pic');if(p)open(p)});
+$('lb-x').onclick=close;
+fit.onclick=()=>{const f=lb.classList.toggle('fit');fit.textContent=f?'Zoom in':'Fit to screen'};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&lb.classList.contains('on'))close()});
+}
+</script>
+</body>
+</html>
