@@ -1,0 +1,42 @@
+{
+ "name": "Point Lobos",
+ "title": "Beneath Point Lobos",
+ "hires": [
+  593200,
+  4041500,
+  596200,
+  4043700
+ ],
+ "far": [
+  591500,
+  4039500,
+  599000,
+  4048000
+ ],
+ "look_at": 180,
+ "front": [
+  594800,
+  4043420
+ ],
+ "depth_far": 3800,
+ "ve_sea": 2.0,
+ "ve_land": 1.15,
+ "sites": "data/sites.json",
+ "subtitle": "The seabed off Monterey County, California, looking south from above Carmel Canyon",
+ "places": [
+  [
+   "Whalers Cove",
+   594925,
+   4042120
+  ],
+  [
+   "Carmel Canyon",
+   595350,
+   4043000
+  ]
+ ],
+ "notes": [
+  "Hollow dot: little or no detailed survey at that site, so the ground there is a smooth guess. Depths in feet are from the reserve’s dive map.",
+  "Heights are doubled under water, and pinnacles drawn up to 1.4 times taller again. Tree cover is mapped. Kelp, colours and the finest rock texture are invented. Not for navigation."
+ ]
+}

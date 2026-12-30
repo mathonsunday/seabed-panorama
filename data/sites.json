@@ -1,0 +1,288 @@
+[
+ {
+  "name": "Worm Patch",
+  "e": 594940.8,
+  "n": 4042274.0,
+  "radius": 15,
+  "kind": "sand",
+  "depth_ft": [
+   30,
+   30
+  ]
+ },
+ {
+  "name": "Sand Channel",
+  "e": 594934.0,
+  "n": 4042396.1,
+  "radius": 30,
+  "kind": "sand",
+  "depth_ft": [
+   30,
+   70
+  ]
+ },
+ {
+  "name": "Middle Reef",
+  "e": 594961.6,
+  "n": 4042379.5,
+  "radius": 30,
+  "kind": "reef",
+  "depth_ft": [
+   null,
+   null
+  ]
+ },
+ {
+  "name": "Hole-in-the-Wall",
+  "e": 594910.8,
+  "n": 4042443.8,
+  "radius": 15,
+  "kind": "reef",
+  "depth_ft": [
+   60,
+   60
+  ]
+ },
+ {
+  "name": "Lone Metridium",
+  "e": 594873.2,
+  "n": 4042504.9,
+  "radius": 15,
+  "kind": "reef",
+  "depth_ft": [
+   null,
+   null
+  ]
+ },
+ {
+  "name": "Rock Garden",
+  "e": 594794.9,
+  "n": 4042546.9,
+  "radius": 35,
+  "kind": "reef",
+  "depth_ft": [
+   40,
+   90
+  ]
+ },
+ {
+  "name": "Sea Mount",
+  "e": 594891.9,
+  "n": 4042551.5,
+  "radius": 15,
+  "kind": "reef",
+  "depth_ft": [
+   null,
+   null
+  ]
+ },
+ {
+  "name": "Three Sisters",
+  "e": 594784.8,
+  "n": 4042606.9,
+  "radius": 25,
+  "kind": "pinnacle",
+  "depth_ft": [
+   70,
+   115
+  ]
+ },
+ {
+  "name": "Granite Point Wall",
+  "e": 595017.6,
+  "n": 4042509.5,
+  "radius": 30,
+  "kind": "wall",
+  "depth_ft": [
+   55,
+   70
+  ]
+ },
+ {
+  "name": "Beto's Reef",
+  "e": 594876.3,
+  "n": 4042628.1,
+  "radius": 25,
+  "kind": "reef",
+  "depth_ft": [
+   90,
+   120
+  ]
+ },
+ {
+  "name": "Q-Tip",
+  "e": 594975.5,
+  "n": 4042687.2,
+  "radius": 12,
+  "kind": "reef",
+  "depth_ft": [
+   100,
+   100
+  ]
+ },
+ {
+  "name": "Barn",
+  "e": 595052.7,
+  "n": 4042669.5,
+  "radius": 30,
+  "kind": "pinnacle",
+  "depth_ft": [
+   40,
+   75
+  ]
+ },
+ {
+  "name": "Crossroads",
+  "e": 594966.5,
+  "n": 4042802.6,
+  "radius": 20,
+  "kind": "reef",
+  "depth_ft": [
+   null,
+   null
+  ]
+ },
+ {
+  "name": "Wall Street",
+  "e": 594988.4,
+  "n": 4042916.0,
+  "radius": 30,
+  "kind": "wall",
+  "depth_ft": [
+   80,
+   130
+  ]
+ },
+ {
+  "name": "Thumbs Up",
+  "e": 595071.1,
+  "n": 4042860.6,
+  "radius": 35,
+  "kind": "pinnacle",
+  "depth_ft": [
+   50,
+   100
+  ]
+ },
+ {
+  "name": "Twin Peaks",
+  "e": 594636.8,
+  "n": 4042787.7,
+  "radius": 25,
+  "kind": "pinnacle",
+  "depth_ft": [
+   null,
+   170
+  ]
+ },
+ {
+  "name": "The Road",
+  "e": 594735.0,
+  "n": 4042739.0,
+  "radius": 25,
+  "kind": "pinnacle",
+  "depth_ft": [
+   null,
+   null
+  ]
+ },
+ {
+  "name": "Shortcut Reef",
+  "e": 594678.9,
+  "n": 4042646.7,
+  "radius": 25,
+  "kind": "pinnacle",
+  "depth_ft": [
+   null,
+   null
+  ]
+ },
+ {
+  "name": "Great Pinnacle",
+  "e": 594589.5,
+  "n": 4042708.8,
+  "radius": 35,
+  "kind": "pinnacle",
+  "depth_ft": [
+   42,
+   160
+  ]
+ },
+ {
+  "name": "Taco",
+  "e": 594655.9,
+  "n": 4042587.8,
+  "radius": 20,
+  "kind": "reef",
+  "depth_ft": [
+   60,
+   80
+  ]
+ },
+ {
+  "name": "Marco's Pinnacle",
+  "e": 594599.7,
+  "n": 4042570.0,
+  "radius": 35,
+  "kind": "pinnacle",
+  "depth_ft": [
+   7,
+   100
+  ]
+ },
+ {
+  "name": "Bluefish Secret Pass",
+  "e": 594621.8,
+  "n": 4042502.3,
+  "radius": 15,
+  "kind": "sand",
+  "depth_ft": [
+   60,
+   60
+  ]
+ },
+ {
+  "name": "Bluefish Cove",
+  "e": 594593.3,
+  "n": 4042398.9,
+  "radius": 45,
+  "kind": "sand",
+  "depth_ft": [
+   null,
+   null
+  ]
+ },
+ {
+  "name": "Montana",
+  "e": 594875.9,
+  "n": 4042924.7,
+  "radius": 35,
+  "kind": "pinnacle",
+  "depth_ft": [
+   110,
+   170
+  ]
+ },
+ {
+  "name": "Coal Chute Cavern",
+  "e": 595121.6,
+  "n": 4042304.2,
+  "radius": 15,
+  "kind": "cave",
+  "depth_ft": [
+   null,
+   null
+  ]
+ },
+ {
+  "name": "Boat Ramp",
+  "e": 594852.7,
+  "n": 4042197.2,
+  "radius": 10,
+  "kind": "shore",
+  "depth_ft": [
+   null,
+   null
+  ]
+ }
+]
