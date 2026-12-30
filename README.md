@@ -1,20 +1,35 @@
 # Seabed panorama
 
-Painted ski-area maps bend the mountain so that every run is visible in one picture. This project does the same for a dive area, automatically. It takes a depth survey and a list of places that must be visible, works out how to bend the ground, then paints it.
+Painted ski-area maps bend the mountain so that every run is visible in one picture. This project does the same for the seabed, automatically. It takes a depth survey and a list of places that must be visible, works out how to bend the ground, then paints it.
 
-The first site is Point Lobos in California, with 26 dive sites, looking south from above Carmel Canyon.
+**Point Lobos, California:** granite pinnacles and 26 dive sites.
 
-![Beneath Point Lobos](out/panorama.png)
+![Beneath Point Lobos](out/lobos/panorama.png)
 
-The same ground from an ordinary camera, then bent and painted:
+**Looe Key, Florida:** a coral reef with 37 mooring buoys.
 
-![Comparison](out/compare.jpg)
+![Looe Key Reef](out/looe/panorama.png)
 
-[compare_painted.jpg](out/compare_painted.jpg) paints both views the same way, so only the bend and the viewpoint differ.
+These are pictures, not charts. Do not navigate or plan a dive with them.
 
-## What the bend does
+## How it works
 
-An ordinary camera hides the far side of every pinnacle. Raising it uncovers them, but the sites shrink. The table gives the share of ground visible within 10 to 45 m of each site's centre (the radius is set per site), measured from the finished drawing.
+An ordinary camera hides the far side of anything tall. Raising it uncovers the hidden ground, but the sites shrink. This project makes two changes instead:
+
+1. **The panorama view** looks down steeply at the front and flattens towards the horizon.
+2. **The bend** shifts the ground smoothly, sideways and up the page, to uncover what is still hidden and give the sites more room. An optimiser finds it by weighing hidden ground against distortion.
+
+The same bend settings are used at both sites. The painted look is not shared: rock with kelp and coral with sand each have their own rules.
+
+The tables below give the share of ground visible around each site's centre, measured from the finished drawing. The radius is 10 to 45 m, set per site.
+
+## Point Lobos
+
+Looking south from above Carmel Canyon. The same ground from an ordinary camera, then bent and painted:
+
+![Point Lobos comparison](out/lobos/compare.jpg)
+
+[compare_painted.jpg](out/lobos/compare_painted.jpg) paints both views the same way, so only the bend and the viewpoint differ.
 
 | View | Average visible | Worst site | Sites' share of the picture |
 |---|---|---|---|
@@ -24,11 +39,11 @@ An ordinary camera hides the far side of every pinnacle. Raising it uncovers the
 | Panorama view, no bend | 97.1% | 78% | 1.6% |
 | Panorama view, bent | 99.8% | 96% | 3.7% |
 
-The "panorama view" looks down steeply at the front and flattens towards the horizon. Much of the gain in visibility comes from that alone. The bend uncovers the last hidden parts and makes the sites about twice as large.
+Much of the gain in visibility comes from the panorama view alone. The bend uncovers the last hidden parts and makes the sites about twice as large.
 
 The cost is distortion. Across the sea floor, most ground is drawn between 0.8 and 1.3 times its normal width, and between 0.55 and 2.2 times its normal height on the page. The bend swaps left and right for 3 of the 325 pairs of sites, and near and far for 8. The ground never folds over itself.
 
-## What is real
+### What is real at Point Lobos
 
 - **Measured:** the shape of the seabed and land. 89% of the underwater ground in the detailed area comes from 1 m survey data. The rest is NOAA's smoother model. Sites with a hollow dot have little or no detailed survey.
 - **From the dive map:** site names, positions and depths. Positions were found by matching the map's seabed texture to the survey. Two sites with published GPS positions land 19 m and 8 m from them.
@@ -38,7 +53,28 @@ The cost is distortion. Across the sea floor, most ground is drawn between 0.8 a
 - **Matched to photos by eye:** the colours of the land. Kelp is drawn thinner than in the photos, most of all in Whalers Cove, so it doesn't hide the seabed.
 - **Invented:** each kelp plant, the seabed colours, clouds, surf and the finest cracks in the rock. Kelp is placed on rough rock 4 to 26 m deep, and in shallow coves the survey missed.
 
-It is a picture, not a chart. Do not navigate or plan a dive with it.
+## Looe Key
+
+Looking inshore from deep water. The same ground from an ordinary camera, then bent and painted:
+
+![Looe Key comparison](out/looe/compare.jpg)
+
+| View | Average visible | Worst site | Sites' share of the picture |
+|---|---|---|---|
+| Ordinary camera, 1,000 m up | 98.0% | 87% | 0.3% |
+| Panorama view, no bend | 99.9% | 98% | 0.5% |
+| Panorama view, bent | 100.0% | 100% | 1.2% |
+
+The reef is low, so little was hidden to begin with. Here the bend mostly makes the sites larger. It swaps near and far for 31 of the 666 pairs of buoys, and left and right for 1.
+
+### What is real at Looe Key
+
+- **Measured:** the shape of the reef, from a 1 m laser survey made in 2016. The survey stops at about 20 m deep, so the slope in front of the reef is a guess.
+- **Checked:** divers measured the ridges and channels in 1983. Their 11 pairs of depths along one ridge differ from the survey by 0.3 m on average. Their table doesn't give an exact position, so the line was slid along the slope to its best fit.
+- **From the sanctuary's 2014 list:** buoy positions. Buoy 34 is outside the survey and 39 shares a spot with 38, so both are left out.
+- **Exaggerated:** heights are tripled.
+- **Matched to aerial photos by eye:** colours, and where the bare sand is.
+- **Guessed:** the exact seagrass patches, which follow small rises in the seabed. Coral texture is invented.
 
 ## Run it
 
@@ -49,13 +85,19 @@ uv venv -p 3.12 .venv && uv pip install -p .venv/bin/python -r requirements.txt
 bash src/fetch.sh
 ```
 ```bash
-.venv/bin/python src/build.py
+.venv/bin/python src/build.py lobos
+```
+```bash
+.venv/bin/python src/build.py looe
 ```
 
-The full build takes about six minutes on an Apple M5 with nothing else running. `build.py 1800` makes a half-size picture. Labels use the Baskerville font that comes with macOS.
+`fetch.sh` is only needed for Point Lobos; the Looe Key build downloads its own data. Each full build takes about four to six minutes on an Apple M5. Add a width, as in `build.py looe 1800`, for a smaller picture. Labels use the Baskerville font that comes with macOS.
 
 ```bash
-.venv/bin/python -m pytest -q tests
+SITE=lobos .venv/bin/python -m pytest -q tests
+```
+```bash
+SITE=looe .venv/bin/python -m pytest -q tests
 ```
 
 ## How it fits together
@@ -71,7 +113,7 @@ The full build takes about six minutes on an Apple M5 with nothing else running.
 | [paint.py](src/paint.py), [brush.py](src/brush.py) | Colour, light, water, plants and brush strokes |
 | [labels.py](src/labels.py), [compare.py](src/compare.py) | Names, title and the side-by-sides |
 
-Another site needs its own version of [site_lobos.json](src/site_lobos.json), elevation files and a site list. `dem.py` currently reads fixed file names, so it would need editing. The reasons behind the design are in [DECISIONS.md](DECISIONS.md).
+Another site needs a settings file like [site_looe.json](src/site_looe.json), a script that fetches its elevation like [fetch_looe.py](src/fetch_looe.py), a site list, and a line in [build.py](src/build.py). `paint.py` has two looks, granite and coral. A different kind of seabed needs a new one. The reasons behind the design are in [DECISIONS.md](DECISIONS.md).
 
 ## Sources
 
@@ -79,3 +121,6 @@ Another site needs its own version of [site_lobos.json](src/site_lobos.json), el
 - NOAA, 2013 California topobathy merge, dataset 2616 (1 m survey; public).
 - NOAA NCEI, 1/9 arc-second topobathy tile n36x75 w122x00, 2023 (public).
 - Point Lobos Foundation, printable dive map by Gary Banta, BAUE. Used for names, positions and depths. The map itself is not copied into the picture or included here.
+- NOAA National Geodetic Survey, Florida Keys Outer Reef Block 1, 2016, dataset 6365 (1 m laser survey; public).
+- Florida Keys National Marine Sanctuary, mooring buoy list, February 2014. Its aerial photos were used for colour and are not included here.
+- Looe Key National Marine Sanctuary Resource Survey, chapter 6, table 6.2 (1983 ridge measurements).

@@ -1,7 +1,7 @@
 """Register the reserve's dive map to the survey by matching seabed texture. Writes data/map_fit.json."""
 import json, numpy as np, pypdfium2 as pdfium
 from scipy import ndimage as nd, optimize as op
-from dem import ROOT, NOAA, sample
+from dem import ROOT, DATA, OUT, NOAA, sample
 pg = pdfium.PdfDocument(ROOT/"data/raw/ptlobos.pdf")[0]
 W = pg.get_width(); im = pg.render(scale=950/W*1.0).to_pil().convert("L")
 a = np.asarray(im).astype("f4"); print("page", a.shape)
@@ -24,4 +24,4 @@ start=[e,n,M.mx,M.my,0.]; print("correlation, two-point fit", -f(start))
 best=min(((f([e+dx,n+dy,s,s,0]),dx,dy,s) for dx in range(-60,61,10) for dy in range(-60,61,10) for s in (1.10,1.13,1.16,1.19,1.22)))
 print("coarse",best)
 o=op.minimize(f,[e+best[1],n+best[2],best[3],best[3],0],method="Nelder-Mead",options=dict(initial_simplex=[[e+best[1]+a_,n+best[2]+b_,best[3]+c_,best[3]+d_,k_] for a_,b_,c_,d_,k_ in ((0,0,0,0,0),(12,0,0,0,0),(0,12,0,0,0),(0,0,.03,0,0),(0,0,0,.03,0),(0,0,0,0,.02))],maxiter=500))
-print("correlation, registered",-o.fun,o.x.round(4)); json.dump(list(o.x),open(ROOT/"data/map_fit.json","w"))
+print("correlation, registered",-o.fun,o.x.round(4)); json.dump(list(o.x),open(DATA/"map_fit.json","w"))

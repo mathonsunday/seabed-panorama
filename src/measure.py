@@ -1,7 +1,7 @@
 """How much of each site a picture shows, and what the bend costs. Writes data/measure.json."""
 import json, sys; from raster import *; from scene import *; from project import *; from bend import Bend, XMAX; from paint import PANO
 
-S = Scene(); B = Bend.load(ROOT/"data/bend.npy"); out = {}
+S = Scene(); B = Bend.load(DATA/"bend.npy"); out = {}
 views = {"ordinary camera, 1000 m up": Camera(2000, 1000), "ordinary camera, 1500 m up": Camera(2000, 1500), "ordinary camera, 2500 m up": Camera(2000, 2500), "ordinary camera, 4000 m up": Camera(2000, 4000),
          "panorama view, no bend": Panorama(**PANO), "panorama view, bent": Panorama(bend=B, **PANO)}
 for nm, P in views.items():
@@ -17,4 +17,4 @@ g = lambda q: [round(float(t), 2) for t in np.percentile(q, [5, 50, 95])]
 r = np.array([[q["r"], q["f"]] for q in S.sites]); p0 = [views["panorama view, no bend"](*r.T, np.zeros(len(r)), np.zeros(len(r))), P(*r.T, np.zeros(len(r)), np.zeros(len(r)))]
 flips = [int(sum(np.sign(p0[0][k][i]-p0[0][k][j]) != np.sign(p0[1][k][i]-p0[1][k][j]) for i in range(len(r)) for j in range(i))) for k in (0, 1)]
 out["bend"] = dict(stretch_across=g(Xx), stretch_up=g(Yf), least_up=round(float(Yf.min()), 2), least_across=round(float(Xx.min()), 2), pairs=len(r)*(len(r)-1)//2, left_right_swaps=flips[0], near_far_swaps=flips[1]); print(out["bend"])
-json.dump(out, open(ROOT/"data/measure.json", "w"), indent=1)
+json.dump(out, open(DATA/"measure.json", "w"), indent=1)

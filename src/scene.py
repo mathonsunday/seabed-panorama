@@ -1,7 +1,7 @@
 """Terrain in the viewer's frame: r = metres to the right, f = metres away from the front edge."""
 import json, numpy as np, numba as nb
 from scipy import ndimage as nd
-from dem import ROOT, NOAA, sample, build
+from dem import ROOT, DATA, OUT, SITE, NOAA, sample, build
 
 @nb.njit(parallel=True, cache=True, fastmath=True)
 def _bil(a, y, x, wrap):
@@ -20,17 +20,17 @@ def bil(a, y, x, wrap=False):
     y, x = np.broadcast_arrays(np.asarray(y, "f8"), np.asarray(x, "f8")); return _bil(np.ascontiguousarray(a), y.ravel(), x.ravel(), wrap).reshape(y.shape)
 
 class Scene:
-    def __init__(s, cfg="site_lobos.json"):
-        s.c = c = json.load(open(ROOT/"src"/cfg)); s.res = 1.5
-        p = ROOT/"data"/(cfg.split(".")[0]+".npz")
-        if p.exists(): d = np.load(p); s.z, s.ok = d["z"], d["ok"]
+    def __init__(s):
+        s.c = c = json.load(open(ROOT/f"src/site_{SITE}.json")); s.res = c["res"]; b = c["far"]
+        p = DATA/"grid.npz"
+        if (DATA/"raw.npz").exists(): s.z, s.ok, s.zf = fill_offshore(c, np.load(DATA/"raw.npz"))
         else:
-            s.z, s.ok, _ = build(c["hires"], s.res); np.savez(p, z=s.z, ok=s.ok)
-        b = c["far"]; s.fres = 6.
-        X, Y = np.meshgrid(np.arange(b[0]+3, b[2], 6.), np.arange(b[3]-3, b[1], -6.))
-        s.zf = sample(NOAA, X, Y); s.zf = np.where(np.isfinite(s.zf) & (s.zf != 0), s.zf, -90).astype("f4")   # no data out there: open sea
+            if p.exists(): d = np.load(p); s.z, s.ok = d["z"], d["ok"]
+            else: s.z, s.ok, _ = build(c["hires"], s.res); np.savez(p, z=s.z, ok=s.ok)
+            X, Y = np.meshgrid(np.arange(b[0]+3, b[2], 6.), np.arange(b[3]-3, b[1], -6.)); s.zf = sample(NOAA, X, Y)
+            s.zf = np.where(np.isfinite(s.zf) & (s.zf != 0), s.zf, -90).astype("f4")   # no data out there: open sea
         a = np.radians(c["look_at"]); s.fw = np.array([np.sin(a), np.cos(a)]); s.rt = np.array([np.cos(a), -np.sin(a)])
-        s.sites = json.load(open(ROOT/c["sites"]))
+        s.sites = json.load(open(DATA/"sites.json"))
         for q in s.sites:
             q["r"], q["f"] = map(float, s.to_view(q["e"], q["n"]))
             E, N = disc(q["e"], q["n"], q["radius"]); q["measured"] = float((s.look(s.ok.astype("f4"), E, N) > .5).mean())
@@ -46,6 +46,16 @@ class Scene:
         far = bil(s.zf, (g[3]-n)/6-.5, (e-g[0])/6-.5)
         return w*s.look(s.z if a is None else a, e, n)+(1-w)*far
     def exaggerate(s, z): return np.where(z < 0, z*s.c["ve_sea"], z*s.c["ve_land"])
+
+def fill_offshore(c, d):
+    """Survey windows with gaps: beyond the edge, carry the nearest depth on, falling away on the seaward side and level on the other."""
+    out = []; an = np.radians(c["look_at"])
+    for a, res in ((d["near"], c["res"]), (d["far"], 6.)):
+        ok = np.isfinite(a) & (nd.uniform_filter(np.isfinite(a).astype("f4"), 5) > .5); dist, i = nd.distance_transform_edt(~ok, return_indices=True)
+        edge = a[tuple(i)]; I, J = np.indices(a.shape); sea = ((I-i[0])*np.cos(an)-(J-i[1])*np.sin(an)) > 0; m = dist*res
+        q = np.where(sea, np.maximum(edge-m*.13, np.minimum(edge, c["offshore_depth"])), edge); g = nd.gaussian_filter(q, 14/res); w = np.clip(m/25, 0, 1)
+        out += [np.where(ok, a, q*(1-w)+g*w).astype("f4"), ok]
+    return out[0], out[1], out[2]
 
 def disc(x, y, R, step=1.):
     g = np.arange(-R, R+step, step); a, b = np.meshgrid(g, g); m = a*a+b*b <= R*R; return x+a[m], y+b[m]

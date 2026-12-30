@@ -1,7 +1,7 @@
 import sys, json, pathlib, numpy as np, pytest
 R = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R/"src"))
 from project import Camera, Panorama; from raster import view, visible_share; from scene import Scene, disc, bil; from bend import Bend, DX, DF, XMAX, FMAX
-from paint import PANO
+from paint import PANO; from dem import SITE, DATA, OUT
 
 class Wall:
     """Flat ground at height 0 with one wall across it, 60 m high, 200 m away."""
@@ -25,7 +25,7 @@ def test_sampling_matches_scipy():
 @pytest.fixture(scope="module")
 def S(): return Scene()
 @pytest.fixture(scope="module")
-def B(): return Bend.load(R/"data/bend.npy")
+def B(): return Bend.load(DATA/"bend.npy")
 
 def test_bend_never_folds(B):
     P = Panorama(**PANO); f = np.arange(0, FMAX+1, DF)[:, None]; x = np.arange(-XMAX, XMAX+1, DX)[None]; u, a, g = B.F
@@ -35,10 +35,12 @@ def test_no_bend_field_changes_nothing(B):
     z = Bend(np.zeros_like(B.F)); r, f, h = np.array([10., -300]), np.array([200., 900]), np.array([-30., 5])
     assert np.allclose(Panorama(**PANO)(r, f, h), Panorama(bend=z, **PANO)(r, f, h, h*.5))
 
+@pytest.mark.skipif(SITE != "lobos", reason="Point Lobos coordinates")
 def test_view_frame_round_trip(S):
     e, n = np.array([594900., 595200]), np.array([4042500., 4042900]); a = S.to_map(*S.to_view(e, n)); assert np.allclose(a, [e, n])
     assert S.to_view(e, n)[0][0] > S.to_view(e, n)[0][1]          # looking south, so west is on the right
 
+@pytest.mark.skipif(SITE != "lobos", reason="Point Lobos dive map")
 def test_depths_agree_with_the_dive_map(S):
     """Well-surveyed sites: the stated depth range lies within the surveyed one, give or take 15 ft (two known exceptions)."""
     bad = []

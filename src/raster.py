@@ -50,7 +50,9 @@ def frame(scene, proj, aspect, below=95, above=70):
         e, n = scene.to_map(r, f); h = scene.exaggerate(scene.height(e, n)); hs = scene.exaggerate(scene.height(e, n, scene.smooth())); return proj(r, f, h, hs)
     lo = min(float(put(np.array([q["r"]]), np.array([q["f"]]))[1][0]) for q in scene.sites)-below
     x, f = np.meshgrid(np.linspace(-700, 700, 100), np.arange(1500, scene.c["depth_far"], 20.)); hi = float(put(proj.r_of(x, f), f)[1].max())+above
-    return (hi-lo)*aspect/2, hi
+    if scene.c.get("horizon"): hi = float(proj(np.zeros(1), np.full(1, 8900.), np.zeros(1), np.zeros(1))[1][0])+above      # no hills here: leave room for the horizon
+    wide = max(abs(float(put(np.array([q["r"]]), np.array([q["f"]]))[0][0])) for q in scene.sites)+90            # and every site has to fit across
+    return max((hi-lo)*aspect/2, wide), hi
 
 def visible_share(scene, proj, v, r, f):
     """Share of the ground points (r, f) that the picture v actually shows."""

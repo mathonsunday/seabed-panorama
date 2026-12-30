@@ -7,7 +7,7 @@ pinnacles to about half height so that they hid nothing.
 Cost = hidden ground at the sites + missing room at the sites + distortion of shapes + roughness of the warp."""
 import json, numpy as np, jax, jax.numpy as jnp, optax
 from scipy import ndimage as nd
-from dem import ROOT
+from dem import ROOT, DATA, OUT
 from project import Panorama
 
 FMAX = 2600.; XMAX = 1200.; DX = 5.; DF = 5.
@@ -70,4 +70,4 @@ def solve(scene, pano, keys={}, iters=350, log=True, room=1.35, squash=.4, gain=
 
 if __name__ == "__main__":
     from scene import Scene; from paint import PANO
-    solve(Scene(), Panorama(**PANO)).save(ROOT/"data/bend.npy")
+    solve(Scene(), Panorama(**PANO)).save(DATA/"bend.npy")

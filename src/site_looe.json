@@ -1,0 +1,50 @@
+{
+ "name": "Looe Key",
+ "title": "Looe Key Reef",
+ "subtitle": "A coral reef in the Florida Keys, looking inshore from deep water",
+ "res": 1.0,
+ "hires": [
+  457400,
+  2713700,
+  460200,
+  2715900
+ ],
+ "far": [
+  454500,
+  2712500,
+  463000,
+  2721000
+ ],
+ "look_at": 349,
+ "front": [
+  458640,
+  2713985
+ ],
+ "depth_far": 3800,
+ "offshore_depth": -32,
+ "ve_sea": 3.0,
+ "ve_land": 1.0,
+ "style": "coral",
+ "horizon": true,
+ "places": [
+  [
+   "Reef flat",
+   458880,
+   2714870
+  ],
+  [
+   "Seagrass",
+   458800,
+   2715130
+  ],
+  [
+   "Deep reef",
+   458330,
+   2714300
+  ]
+ ],
+ "notes": [
+  "Numbers are the sanctuary’s mooring buoys (2014 list; positions may have changed). Heights are three times life size.",
+  "The reef’s shape is surveyed. Colours follow aerial photos; coral texture is invented and seagrass is inferred. Not for navigation."
+ ]
+}

@@ -7,6 +7,8 @@ import numpy as np, tifffile
 from scipy import ndimage as nd
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
+import os
+SITE = os.environ.get("SITE", "lobos"); DATA = ROOT/"data"/SITE; OUT = ROOT/"out"/SITE       # which place to work on
 RAW = ROOT / "data/raw"
 NOAA = RAW / "cud/ninth.tif"
 

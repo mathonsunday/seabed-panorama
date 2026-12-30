@@ -5,7 +5,7 @@ origin come from matching its seabed texture to the survey (register_map.py). De
 in feet, and are not used in the fit, so comparing them with the survey is a real check."""
 import json, numpy as np
 from pyproj import Transformer
-from dem import ROOT, build
+from dem import ROOT, DATA, OUT, build
 T = Transformer.from_crs(4326, 26910, always_xy=True)
 # name, px, py, shallowest ft, deepest ft, kind, radius m
 S = [("Worm Patch",560,816,30,30,"sand",15),("Sand Channel",554,706,30,70,"sand",30),("Middle Reef",579,721,None,None,"reef",30),
@@ -20,13 +20,13 @@ S = [("Worm Patch",560,816,30,30,"sand",15),("Sand Channel",554,706,30,70,"sand"
 gp = T.transform(-(121+56.616/60), 36+31.513/60); wp = T.transform(-121.939561, 36.521187)
 mx = (wp[0]-gp[0])/(560-242); my = (gp[1]-wp[1])/(816-424)
 def place(px, py):
-    e0,n0,sx,sy,k = json.load(open(ROOT/"data/map_fit.json"))
+    e0,n0,sx,sy,k = json.load(open(DATA/"map_fit.json"))
     return e0+(px-400)*sx+(py-450)*k, n0-(py-450)*sy+(px-400)*k
 if __name__ == "__main__":
     print("metres per map pixel, east-west and north-south:", round(mx,3), round(my,3))
     out = []
     print("published GPS vs registered map, m:", [tuple(round(a-b) for a,b in zip(place(*p),g)) for p,g in (((242,424),gp),((560,816),wp))])
-    c = json.load(open(ROOT/"src/site_lobos.json")); p = ROOT/"data/site_lobos.npz"; res = 1.5; b0 = c["hires"]
+    c = json.load(open(ROOT/"src/site_lobos.json")); p = DATA/"grid.npz"; res = 1.5; b0 = c["hires"]
     if p.exists(): z, sv = (np.load(p)[k] for k in ("z", "ok"))
     else: z, sv, _ = build(b0, res); np.savez(p, z=z, ok=sv)
     print(f"{'site':22}{'stated ft':>12}{'survey ft within radius':>26}{'surveyed':>10}")
@@ -36,4 +36,4 @@ if __name__ == "__main__":
         ok = "no stated depth" if a is None and b is None else "not enough survey" if share < .5 else "ok" if lo-15 <= (a if a is not None else b) and (b if b is not None else a) <= hi+15 else "DIFFERS"
         print(f"{n:22}{str(a)+'-'+str(b):>12}{lo:14.0f}{hi:8.0f}{share:12.2f}   {ok}")
         out.append(dict(name=n, e=round(e,1), n=round(nn,1), radius=R, kind=k, depth_ft=[a,b]))
-    json.dump(out, open(ROOT/"data/sites.json","w"), indent=1)
+    json.dump(out, open(DATA/"sites.json","w"), indent=1)

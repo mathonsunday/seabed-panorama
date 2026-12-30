@@ -27,6 +27,10 @@ def arrange(A, size, W, H, busy, blocks=(), seed=1, rounds=40):
         b = box(i, p, 4*u); x0, y0, x1, y1 = (int(max(v, 0)) for v in b); s = 60*float(busy[y0:y1+1, x0:x1+1].mean())
         s += np.hypot(p[0]-A[i][0], p[1]-A[i][1])/(55*u)+.6*(p[1] > A[i][1])
         s += sum(25 for j in range(n) if b[0]-9*u < A[j][0] < b[2]+9*u and b[1]-9*u < A[j][1] < b[3]+9*u)+sum(60 for q in blocks if hit(b, q) > 0)
+        for j in range(n):                                              # a line running through another site's dot
+            if j == i: continue
+            v = (p[0]-A[i][0], p[1]-A[i][1]); t = np.clip(((A[j][0]-A[i][0])*v[0]+(A[j][1]-A[i][1])*v[1])/(v[0]**2+v[1]**2+1e-9), 0, 1); d0 = np.hypot(A[j][0]-A[i][0], A[j][1]-A[i][1])
+            if np.hypot(A[i][0]+v[0]*t-A[j][0], A[i][1]+v[1]*t-A[j][1]) < 16*u < d0: s += 25
         return s
     O = [np.array([own(i, p) for p in C[i]]) for i in range(n)]; C = [np.array(c) for c in C]; best = None; Af = np.array(A, "f8"); Sf = np.array(size, "f8")
     near = [[j for j in range(n) if j != i and np.hypot(*(Af[i]-Af[j])) < 900*u] for i in range(n)]
@@ -93,12 +97,12 @@ def label(S, P, img, fr, title=True):
         if dep: text(c[0], c[1]+22*u, dep, small)
     for t, x, y in places: text(x, y, sp(t), wide, (232, 246, 250, 235), st=3)
     if title:
-        text(W-110*u, 105*u, S.c["title"], font(128*u, "Regular"), (38, 58, 84, 255), "rm", 0)
-        text(W-112*u, 192*u, S.c["subtitle"], font(44*u, "Italic"), (52, 74, 100, 255), "rm", 0)
+        ty, ink1, ink2 = (105*u, (38, 58, 84, 255), (52, 74, 100, 255)) if not S.c.get("horizon") else (.16*H, cream, cream)     # no hills: the title sits on the open water
+        text(W-110*u, ty, S.c["title"], font(128*u, "Regular"), ink1, "rm", 0); text(W-112*u, ty+87*u, S.c["subtitle"], font(44*u, "Italic"), ink2, "rm", 0)
         for i, l in enumerate(S.c["notes"]): text(60*u, H-(len(S.c["notes"])-i)*42*u-12*u, l, font(32*u, "Italic"), (235, 240, 250, 255), "lm", 3)
     halo = halo.filter(ImageFilter.GaussianBlur(5*u)).point(lambda v: int(min(255, v*1.35)*.62))
     img = Image.composite(Image.new("RGB", (W, H), (22, 34, 58)), img.convert("RGB"), halo); img.paste(ink, (0, 0), ink); return img
 
 if __name__ == "__main__":
-    src, tag, dst = sys.argv[1:4]; S = Scene(); fr = {k: float(v) for k, v in np.load(ROOT/f"data/frame_{tag}.npz").items()}; from paint import proj_for
+    src, tag, dst = sys.argv[1:4]; S = Scene(); fr = {k: float(v) for k, v in np.load(DATA/f"frame_{tag}.npz").items()}; from paint import proj_for
     im = Image.open(src).convert("RGB"); fr["W"] = im.size[0]; label(S, proj_for(tag), im, fr, title=tag == "bent").save(dst)
