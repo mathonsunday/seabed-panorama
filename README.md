@@ -2,6 +2,8 @@
 
 Painted ski-area maps bend the mountain so that every run is visible in one picture. This project does the same for the seabed, automatically. It takes a depth survey and a list of places that must be visible, works out how to bend the ground, then paints it.
 
+See the pictures on a phone-friendly site, no GitHub account needed: **[seabed-panorama.vercel.app](https://seabed-panorama.vercel.app)**
+
 **Point Lobos, California:** granite pinnacles and 26 dive sites.
 
 ![Beneath Point Lobos](out/lobos/panorama.png)
