@@ -1,14 +1,24 @@
 # Seabed panorama
 
-Painted ski-area maps bend the mountain so that every run is visible in one picture. This project does the same for the seabed, automatically. It takes a depth survey and a list of places that must be visible, works out how to bend the ground, then paints it.
+**These pictures show dive sites.** A ski map shows you every run on a mountain. These show you the dive sites on a stretch of seabed: where each one is, and the rock or reef that divers go there to see. The water is drawn clear so you can see the bottom.
+
+Painted ski maps bend the mountain so that no run is hidden behind a ridge. This project bends the seabed for the same reason, automatically. It takes a depth survey and a list of dive sites, works out how to bend the ground so they all show, then paints it.
 
 See the pictures on a phone-friendly site, no GitHub account needed: **[seabed-panorama.vercel.app](https://seabed-panorama.vercel.app)**
 
-**Point Lobos, California:** granite pinnacles and 26 dive sites.
+## What you are looking at
+
+| On a ski map | On these pictures |
+|---|---|
+| The runs | The dive sites, each marked with a white dot |
+| The mountain | The seabed: rock pinnacles, walls, coral ridges and sand channels |
+| The lifts that get you there | The boat ramp at Point Lobos, and the mooring buoys at Looe Key |
+
+**Point Lobos, California: 25 named dive sites.** Each dot is a dive site, such as the Great Pinnacle, a granite tower that rises from 160 ft deep to 42 ft. The numbers under the names are depths in feet. A hollow dot means the seabed there has little or no detailed survey. The 26th dot is the boat ramp.
 
 ![Beneath Point Lobos](out/lobos/panorama.png)
 
-**Looe Key, Florida:** a coral reef with 37 mooring buoys.
+**Looe Key, Florida: one coral reef, and the 37 mooring buoys where boats tie up to dive it.** Each dot is a buoy, and its number is the buoy's number, not a depth. The spots have no names here, so the buoys stand in for dive sites. What divers come to see is the row of long coral ridges with sand channels between them.
 
 ![Looe Key Reef](out/looe/panorama.png)
 
@@ -21,9 +31,9 @@ An ordinary camera hides the far side of anything tall. Raising it uncovers the 
 1. **The panorama view** looks down steeply at the front and flattens towards the horizon.
 2. **The bend** shifts the ground smoothly, sideways and up the page, to uncover what is still hidden and give the sites more room. An optimiser finds it by weighing hidden ground against distortion.
 
-The same bend settings are used at both sites. The painted look is not shared: rock with kelp and coral with sand each have their own rules.
+The same bend settings are used at both places. The painted look is not shared: rock with kelp and coral with sand each have their own rules.
 
-The tables below give the share of ground visible around each site's centre, measured from the finished drawing. The radius is 10 to 45 m, set per site.
+In the tables below, a "site" is one dot: a dive site or the boat ramp at Point Lobos, a mooring buoy at Looe Key. They give the share of ground visible around each site's centre, measured from the finished drawing. The radius is 10 to 45 m, set per site.
 
 ## Point Lobos
 

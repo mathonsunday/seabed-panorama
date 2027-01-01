@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seabed panorama</title>
-<meta name="claude:search" content="A showcase of painted panoramas of the seabed, made automatically from depth surveys in the style of a ski-area trail map. It shows a granite dive site and a coral reef, lets you tap to view each picture full size, and switch between an ordinary camera view and the bent, painted view. Deep sea colours with Baskerville lettering; also called a dive site map, bird's-eye panorama or bathymetry painting.">
+<meta name="claude:search" content="A showcase of painted panoramas of the seabed, made automatically from depth surveys in the style of a ski-area trail map. It shows the dive sites at Point Lobos and Looe Key reef, explains what each dot and number marks, lets you tap to view each picture full size, and switch between an ordinary camera view and the bent, painted view. Deep sea colours with Baskerville lettering; also called a dive site map, bird's-eye panorama or bathymetry painting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -49,6 +49,12 @@ header .warn{color:#ffd9cf;border-color:#ff8a6b}
 .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
 .step{background:var(--bg);border-radius:8px;padding:20px}
 .step i{font:italic 400 34px/1 "Libre Baskerville",Georgia,serif;color:var(--accent);font-style:italic}
+.look{display:grid;gap:clamp(28px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:24px}
+.look figure{margin:0}
+.look img{width:100%;height:auto;border-radius:6px}
+.look h3{margin:16px 0 8px;line-height:1.3}
+.look ul{margin:0;padding-left:18px}
+.look li{margin:4px 0}
 .site-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px}
 .site-head .where{color:var(--soft)}
 .cols{display:grid;gap:clamp(22px,3vw,44px);grid-template-columns:minmax(0,1fr);margin-top:28px}
@@ -90,6 +96,7 @@ footer li{margin:4px 0;max-width:80ch}
 <body>
 <nav aria-label="Sections"><div class="wrap">
 <a class="home" href="#top">Seabed panorama</a>
+<a href="#what">What you see</a>
 <a href="#how">How it works</a>
 <a href="#lobos">Point Lobos</a>
 <a href="#looe">Looe Key</a>
@@ -99,36 +106,64 @@ footer li{margin:4px 0;max-width:80ch}
 <header class="band" id="top"><div class="wrap">
 <div>
 <div class="pic" data-full="img/lobos.jpg" data-cap="Beneath Point Lobos">
-<img src="img/lobos.jpg" alt="Painted bird's-eye panorama of the seabed off Point Lobos, California, with granite pinnacles under turquoise water, forested headland behind, and 26 dive sites labelled in white">
+<img src="img/lobos.jpg" alt="Painted bird's-eye panorama of the seabed off Point Lobos, California, with granite pinnacles under turquoise water, forested headland behind, and 25 dive sites and the boat ramp labelled in white">
 <button class="zoom" type="button">View full size</button>
 </div>
 </div>
 <div>
-<h1>The seabed, painted like a ski map</h1>
-<p class="lede" style="margin-top:16px">Painted ski-area maps bend the mountain so every run shows in one picture. This project does the same for the sea floor, automatically.</p>
-<p>It takes a depth survey and a list of places that must be visible, works out how to bend the ground, then paints it.</p>
+<h1>Dive sites, painted like a ski map</h1>
+<p class="lede" style="margin-top:16px">A ski map shows you every run on a mountain. These pictures show you the dive sites on a stretch of seabed, and the rock or reef that divers go there to see.</p>
+<p>Each white dot marks a spot to dive. The water is drawn clear so you can see the bottom.</p>
 <ul class="facts">
-<li><b>2</b><span>sites painted</span></li>
-<li><b>63</b><span>dive sites and buoys</span></li>
-<li><b>1 m</b><span>survey detail</span></li>
+<li><b>25</b><span>named dive sites at Point Lobos</span></li>
+<li><b>37</b><span>dive mooring buoys at Looe Key</span></li>
 </ul>
 <p class="warn" style="margin-top:22px">These are pictures, not charts. Do not navigate or plan a dive with them.</p>
 </div>
 </div></header>
 
+<section class="band" id="what"><div class="wrap">
+<h2>What you are looking at</h2>
+<div class="look">
+<figure>
+<img src="img/lobos_close.jpg" width="1200" height="800" alt="Close-up of the Point Lobos picture: white dots on rocky underwater towers, labelled Great Pinnacle 42–160 ft, Three Sisters 70–115 ft and Taco 60–80 ft">
+<figcaption>
+<h3>Point Lobos: each dot is a named dive site</h3>
+<p>The Great Pinnacle, for example, is a granite tower that rises from 160 ft deep to 42 ft. Divers go to see rock like this: pinnacles, walls and reefs.</p>
+<ul>
+<li><b>Number under a name:</b> depth in feet.</li>
+<li><b>Hollow dot:</b> a dive site with little or no detailed survey, so the ground there is a smooth guess.</li>
+<li><b>Boat Ramp:</b> the one dot that isn't a dive site.</li>
+</ul>
+</figcaption>
+</figure>
+<figure>
+<img src="img/looe_close.jpg" width="1200" height="800" alt="Close-up of the Looe Key picture: numbered white dots among long brown coral ridges with pale sand channels between them">
+<figcaption>
+<h3>Looe Key: each dot is a buoy where boats tie up to dive</h3>
+<p>This is one coral reef. Divers go to see the long coral ridges with sand channels between them. The spots have no names here, so the buoys stand in for dive sites.</p>
+<ul>
+<li><b>Number:</b> the buoy's number, not a depth.</li>
+</ul>
+</figcaption>
+</figure>
+</div>
+</div></section>
+
 <section class="band sea" id="how"><div class="wrap">
-<h2>Two changes uncover what a camera hides</h2>
-<p style="margin-top:14px">An ordinary camera hides the far side of anything tall. Raising it uncovers the hidden ground, but the sites shrink to specks.</p>
+<h2>How every dive site is made to show</h2>
+<p style="margin-top:14px">Painted ski maps bend the mountain so no run is hidden behind a ridge. This project bends the seabed for the same reason, automatically, from a depth survey and a list of dive sites.</p>
+<p>An ordinary camera hides the far side of anything tall. Raising it uncovers the hidden ground, but the dive sites shrink to specks.</p>
 <div class="steps">
 <div class="step"><i>1</i><h3>The panorama view</h3><p>Looks down steeply at the front and flattens towards the horizon, like a hand-painted trail map.</p></div>
 <div class="step"><i>2</i><h3>The bend</h3><p>Shifts the ground smoothly, sideways and up the page, to uncover what is still hidden and give the sites more room. An optimiser finds it by weighing hidden ground against distortion.</p></div>
 <div class="step"><i>3</i><h3>The painting</h3><p>Colours come from depth, slope and light, then are rebuilt from brush strokes that follow the forms, so every rock stays where the survey puts it.</p></div>
 </div>
-<p class="note" style="margin-top:20px">The same bend settings are used at both sites. The painted look is not shared: rock with kelp and coral with sand each have their own rules.</p>
+<p class="note" style="margin-top:20px">The same bend settings are used at both places. The painted look is not shared: rock with kelp and coral with sand each have their own rules.</p>
 </div></section>
 
 <section class="band" id="lobos"><div class="wrap">
-<div class="site-head"><h2>Point Lobos, California</h2><span class="where">Granite pinnacles and 26 dive sites, looking south from above Carmel Canyon</span></div>
+<div class="site-head"><h2>Point Lobos, California</h2><span class="where">25 dive sites among granite pinnacles, looking south from above Carmel Canyon</span></div>
 <div class="cols">
 <div>
 <div class="seg" role="group" aria-label="Point Lobos view" data-site="lobos"></div>
@@ -136,10 +171,10 @@ footer li{margin:4px 0;max-width:80ch}
 <p class="note" style="margin-top:10px" id="cap-lobos"></p>
 </div>
 <div>
-<h3>Share of ground visible around each site</h3>
-<p class="note">Measured from the finished drawing, pixel by pixel. Worst site shown.</p>
+<h3>Share of ground visible around each dive site</h3>
+<p class="note">Includes the boat ramp. Measured from the finished drawing, pixel by pixel. Worst site shown.</p>
 <ul class="bars" id="bars-lobos"></ul>
-<h3 style="margin-top:22px">Sites' share of the picture</h3>
+<h3 style="margin-top:22px">Dive sites' share of the picture</h3>
 <ul class="bars" id="share-lobos"></ul>
 <p class="note" style="margin-top:14px">Much of the gain comes from the panorama view alone. The bend uncovers the last hidden parts and makes the sites about twice as large.</p>
 <p class="note">The cost is distortion: most sea floor is drawn 0.8 to 1.3 times its normal width and 0.55 to 2.2 times its height. Left and right swap for 3 of 325 pairs of sites, near and far for 8. The ground never folds over itself.</p>
@@ -150,7 +185,7 @@ footer li{margin:4px 0;max-width:80ch}
 </div></section>
 
 <section class="band sea" id="looe"><div class="wrap">
-<div class="site-head"><h2>Looe Key, Florida</h2><span class="where">A coral reef with 37 mooring buoys, looking inshore from deep water</span></div>
+<div class="site-head"><h2>Looe Key, Florida</h2><span class="where">A coral reef and the 37 buoys where boats tie up to dive it, looking inshore from deep water</span></div>
 <div class="pic" data-full="img/looe.jpg" data-cap="Looe Key Reef">
 <img src="img/looe.jpg" alt="Painted panorama of Looe Key coral reef in the Florida Keys, with brown coral ridges and pale sand channels in turquoise water and numbered mooring buoys" loading="lazy">
 <button class="zoom" type="button">View full size</button>
@@ -162,12 +197,12 @@ footer li{margin:4px 0;max-width:80ch}
 <p class="note" style="margin-top:10px" id="cap-looe"></p>
 </div>
 <div>
-<h3>Share of ground visible around each site</h3>
-<p class="note">Worst site shown.</p>
+<h3>Share of ground visible around each buoy</h3>
+<p class="note">Worst buoy shown.</p>
 <ul class="bars" id="bars-looe"></ul>
-<h3 style="margin-top:22px">Sites' share of the picture</h3>
+<h3 style="margin-top:22px">Buoy areas' share of the picture</h3>
 <ul class="bars" id="share-looe"></ul>
-<p class="note" style="margin-top:14px">The reef is low, so little was hidden to begin with. Here the bend mostly makes the sites larger. It swaps near and far for 31 of the 666 pairs of buoys, and left and right for 1.</p>
+<p class="note" style="margin-top:14px">The reef is low, so little was hidden to begin with. Here the bend mostly makes the area around each buoy larger. It swaps near and far for 31 of the 666 pairs of buoys, and left and right for 1.</p>
 </div>
 </div>
 <h3 style="margin-top:36px">What is real at Looe Key</h3>
@@ -217,7 +252,7 @@ looe:{
 views:[
 {k:"Ordinary camera",img:"img/looe_ordinary.jpg",cap:"A plain 3D render from an ordinary camera, 1,000 m up. On average 98.0% of each buoy's ground is visible, at worst 87%."},
 {k:"Ordinary, painted",img:"img/looe_ordinary_painted.jpg",cap:"The ordinary camera, painted the same way, so only the bend and the viewpoint differ."},
-{k:"Bent and painted",img:"img/looe_bent.jpg",cap:"The panorama view with the bend. Every buoy's ground is fully visible, and the sites take up four times as much of the picture."}],
+{k:"Bent and painted",img:"img/looe_bent.jpg",cap:"The panorama view with the bend. Every buoy's ground is fully visible, and those areas take up four times as much of the picture."}],
 vis:[["Camera, 1,000 m up",87],["Panorama, no bend",98],["Panorama, bent",100,1]],
 share:[["Camera, 1,000 m up",0.3],["Panorama, no bend",0.5],["Panorama, bent",1.2,1]],
 real:[
